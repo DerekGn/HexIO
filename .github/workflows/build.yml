@@ -25,7 +25,11 @@ jobs:
     - name: Build
       run: dotnet build --no-restore
     - name: Test
-      run: dotnet test --no-build --verbosity normal --logger "trx;LogFileName=test-results.trx" --logger "console;verbosity=detailed" --collect:"XPlat Code Coverage"  --results-directory ${{ github.workspace }}/coverage
+      run: dotnet test --results-directory ${{ github.workspace }}/coverage -- |
+        --report-xunit-trx |
+        --report-xunit-trx-filename test-results.trx |
+        --coverage |
+        --coverage-output-format cobertura
     - uses: actions/upload-artifact@v4  # upload test results
       if: success() || failure()        # run this step even if previous step failed
       with:
