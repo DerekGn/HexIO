@@ -20,8 +20,8 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 10.x
-    - name: Restore dependencies
-      run: dotnet restore
+    # - name: Restore dependencies
+    #   run: dotnet restore
     # - name: Build
     #   run: dotnet build --no-restore
     - name: Test
@@ -34,7 +34,7 @@ jobs:
     - name: Code Coverage Report
       uses: irongut/CodeCoverageSummary@v1.3.0
       with:
-        filename: coverage/*/*.cobertura.xml
+        filename: coverage/*.cobertura.xml
         badge: true
         fail_below_min: true
         format: markdown
