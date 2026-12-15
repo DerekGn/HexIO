@@ -20,10 +20,6 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 10.x
-    # - name: Restore dependencies
-    #   run: dotnet restore
-    # - name: Build
-    #   run: dotnet build --no-restore
     - name: Test
       run: dotnet test --results-directory ${{ github.workspace }}/coverage -- --report-xunit-trx --report-xunit-trx-filename test-results.trx --coverage --coverage-output-format cobertura
     - uses: actions/upload-artifact@v4  # upload test results
